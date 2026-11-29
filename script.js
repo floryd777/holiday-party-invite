@@ -110,6 +110,108 @@ untie.addEventListener("click", openInvitation);
 // =============================
 
 let musicStarted = false;
+let youtubePlayer = null;
+let playerReady = false;
+
+const vinylButton =
+    document.getElementById("vinyl-button");
+
+const vinylStatus =
+    document.getElementById("vinyl-status");
+
+const musicFooter =
+    document.getElementById("music-footer");
+
+const girlDinner =
+    document.getElementById("girl-dinner");
+
+
+// Position record beside the invitation
+
+document.getElementById("stationery")
+    .appendChild(vinylButton);
+
+
+// Connect the YouTube player
+
+function createChristmasPlayer() {
+
+    if (youtubePlayer) return;
+
+    youtubePlayer = new YT.Player("christmas-music", {
+
+        height: "200",
+        width: "240",
+
+        videoId: "J_uxQOBHsMc",
+
+        playerVars: {
+            autoplay: 1,
+            loop: 1,
+            playlist: "J_uxQOBHsMc",
+            playsinline: 1,
+            controls: 1
+        },
+
+        events: {
+
+            onReady: function(event) {
+
+                playerReady = true;
+
+                event.target.setVolume(35);
+                event.target.playVideo();
+
+            },
+
+            onStateChange: function(event) {
+
+                const playing =
+                    event.data === YT.PlayerState.PLAYING;
+
+                vinylButton.classList.toggle(
+                    "playing",
+                    playing
+                );
+
+                vinylStatus.textContent =
+                    playing ? "Ⅱ Pause" : "▶ Play";
+
+                vinylButton.setAttribute(
+                    "aria-label",
+                    playing
+                        ? "Pause Christmas music"
+                        : "Play Christmas music"
+                );
+
+            },
+
+            onError: function() {
+
+                vinylButton.classList.remove("playing");
+                vinylStatus.textContent = "Unavailable";
+
+            }
+
+        }
+
+    });
+
+}
+
+
+// Wait for YouTube API
+
+window.onYouTubeIframeAPIReady = function() {
+
+    if (musicStarted) {
+        createChristmasPlayer();
+    }
+
+};
+
+
+// Reveal everything after opening
 
 function revealHolidayExtras() {
 
@@ -117,24 +219,50 @@ function revealHolidayExtras() {
 
     musicStarted = true;
 
-    const section = document.getElementById("girl-dinner");
-    const player = document.getElementById("christmas-music");
+    musicFooter.hidden = false;
 
-    // Start Christmas music
+    if (window.YT && YT.Player) {
 
-    player.src =
-        "https://www.youtube.com/embed/J_uxQOBHsMc" +
-        "?autoplay=1&loop=1&playlist=J_uxQOBHsMc";
+        createChristmasPlayer();
 
-    // Reveal girl dinner after the envelope animation
+    }
+
+    const delay = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches ? 0 : 4450;
 
     setTimeout(() => {
 
-        section.hidden = false;
+        girlDinner.hidden = false;
+        vinylButton.hidden = false;
 
-    }, 4450);
+    }, delay);
 
 }
+
+
+// Click record to play or pause
+
+vinylButton.addEventListener("click", () => {
+
+    if (!playerReady) return;
+
+    const state = youtubePlayer.getPlayerState();
+
+    if (state === YT.PlayerState.PLAYING) {
+
+        youtubePlayer.pauseVideo();
+
+    } else {
+
+        youtubePlayer.playVideo();
+
+    }
+
+});
+
+
+// Start when invitation opens
 
 document.getElementById("envelope")
     .addEventListener("click", revealHolidayExtras);
