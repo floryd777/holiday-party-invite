@@ -859,3 +859,53 @@ body {
         animation: none;
     }
 }
+/* Improved vinyl size and placement */
+
+.vinyl-button {
+    width: 180px;
+    right: 7%;
+    bottom: 15%;
+    z-index: 10;
+}
+
+.vinyl-song {
+    font-size: 12px;
+}
+
+.vinyl-artist {
+    font-size: 7px;
+}
+
+#vinyl-status {
+    font-size: 10px;
+}
+
+/* Bring girl dinner closer */
+
+.girl-dinner {
+    margin-top: -35px;
+    padding-top: 15px;
+}
+
+/* Mobile placement */
+
+@media (max-width: 600px) {
+
+    .vinyl-button {
+        width: 110px;
+        right: 1%;
+        bottom: 9%;
+    }
+
+    .vinyl-song {
+        font-size: 7px;
+    }
+
+    .vinyl-artist {
+        font-size: 4.5px;
+    }
+
+    .girl-dinner {
+        margin-top: -10px;
+    }
+}
