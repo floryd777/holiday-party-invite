@@ -993,3 +993,27 @@ body {
     color-scheme: dark;
     background-color: #490F1B;
 }
+/* iPhone Safari toolbar color fix */
+
+@supports (-webkit-touch-callout: none) {
+
+    html::before,
+    html::after {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        height: 10px;
+        background-color: #490F1B;
+        pointer-events: none;
+        z-index: 99;
+    }
+
+    html::before {
+        top: 0;
+    }
+
+    html::after {
+        bottom: 0;
+    }
+}
