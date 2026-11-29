@@ -146,7 +146,7 @@ function createChristmasPlayer() {
         videoId: "J_uxQOBHsMc",
 
         playerVars: {
-            autoplay: 1,
+            autoplay: 0,
             loop: 1,
             playlist: "J_uxQOBHsMc",
             playsinline: 1,
@@ -159,10 +159,12 @@ function createChristmasPlayer() {
 
                 playerReady = true;
 
-                event.target.setVolume(35);
-                event.target.playVideo();
+             event.target.setVolume(35);
 
-            },
+if (musicStarted) {
+    event.target.playVideo();
+}
+
 
             onStateChange: function(event) {
 
@@ -204,11 +206,13 @@ function createChristmasPlayer() {
 
 window.onYouTubeIframeAPIReady = function() {
 
-    if (musicStarted) {
-        createChristmasPlayer();
-    }
+    createChristmasPlayer();
 
 };
+
+if (window.YT && window.YT.Player) {
+    createChristmasPlayer();
+}
 
 
 // Reveal everything after opening
@@ -221,11 +225,15 @@ function revealHolidayExtras() {
 
     musicFooter.hidden = false;
 
-    if (window.YT && YT.Player) {
+  if (playerReady) {
 
-        createChristmasPlayer();
+    youtubePlayer.playVideo();
 
-    }
+} else if (window.YT && window.YT.Player) {
+
+    createChristmasPlayer();
+
+}
 
     const delay = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
