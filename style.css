@@ -639,3 +639,223 @@ body {
         animation: none;
     }
 }
+
+/* =========================
+   SMALL VINTAGE VINYL RECORD
+   ========================= */
+
+.vinyl-button {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+
+    width: 120px;
+
+    background: none;
+    border: none;
+    padding: 0;
+
+    color: #F8C5D5;
+    cursor: pointer;
+
+    z-index: 10;
+
+    animation: vinyl-appear 1s ease;
+}
+
+.vinyl-disc {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    border-radius: 50%;
+
+    background: repeating-radial-gradient(
+        circle,
+        #171717 0px,
+        #171717 2px,
+        #303030 3px,
+        #171717 4px
+    );
+
+    border: 1px solid #383838;
+
+    animation: vinyl-spin 14s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl-button.playing .vinyl-disc {
+    animation-play-state: running;
+}
+
+
+/* Blush pink record label */
+
+.vinyl-label {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: 45%;
+    aspect-ratio: 1 / 1;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background: #F8C5D5;
+    color: #65151E;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 3px;
+}
+
+.vinyl-song {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 8px;
+    line-height: 1.1;
+}
+
+.vinyl-hole {
+    width: 4px;
+    height: 4px;
+
+    background: #171717;
+    border-radius: 50%;
+}
+
+.vinyl-artist {
+    font-family: 'GFS Didot', serif;
+    font-size: 5px;
+    text-transform: uppercase;
+}
+
+#vinyl-status {
+    display: block;
+
+    margin-top: 9px;
+
+    font-family: 'GFS Didot', serif;
+    font-size: 10px;
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@keyframes vinyl-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes vinyl-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================
+   REDUCE INVITATION GAP
+   ========================= */
+
+.stationery.finished {
+    height: min(790px, 115vw);
+}
+
+.girl-dinner {
+    margin: 0 auto;
+    padding: 25px 24px 35px;
+}
+
+
+/* =========================
+   CHRISTMAS MUSIC FOOTER
+   ========================= */
+
+.music-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    max-width: 1100px;
+
+    margin: 50px auto 0;
+    padding: 20px 30px 35px;
+}
+
+.music-footer p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 14px;
+
+    margin: 0 0 10px;
+}
+
+.music-footer iframe {
+    width: 240px;
+    height: 200px;
+
+    border: none;
+}
+
+
+/* =========================
+   MOBILE ADJUSTMENTS
+   ========================= */
+
+@media (max-width: 600px) {
+
+    .vinyl-button {
+        width: 80px;
+        right: 0;
+        bottom: 0;
+    }
+
+    .vinyl-song {
+        font-size: 5.5px;
+    }
+
+    .vinyl-artist {
+        font-size: 3.5px;
+    }
+
+    #vinyl-status {
+        font-size: 8px;
+    }
+
+    .stationery.finished {
+        height: 125vw;
+    }
+
+    .girl-dinner {
+        padding-top: 25px;
+    }
+
+    .music-footer {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vinyl-disc,
+    .vinyl-button {
+        animation: none;
+    }
+}
