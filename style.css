@@ -1017,3 +1017,27 @@ body {
         bottom: 0;
     }
 }
+/* Continuous striped background */
+
+html {
+    color-scheme: dark;
+    background: #490F1B;
+}
+
+body {
+    background: transparent;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        90deg,
+        #490F1B 0px 32px,
+        #3F0D17 32px 64px
+    );
+}
