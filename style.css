@@ -569,3 +569,73 @@ body {
         transition: none !important;
     }
 }
+
+/* GIRL DINNER SECTION */
+
+.girl-dinner {
+    text-align: center;
+    color: #F8C5D5;
+
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px 24px 65px;
+
+    animation: girl-dinner-reveal 1.5s ease;
+}
+
+.girl-dinner h2 {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 42px;
+
+    margin: 0 0 20px;
+}
+
+.girl-dinner p {
+    font-family: 'GFS Didot', serif;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.holiday-music {
+    margin-top: 40px;
+}
+
+.holiday-music p {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.holiday-music iframe {
+    max-width: 100%;
+    border: none;
+}
+
+@keyframes girl-dinner-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .girl-dinner h2 {
+        font-size: 34px;
+    }
+
+    .girl-dinner p {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .girl-dinner {
+        animation: none;
+    }
+}
