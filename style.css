@@ -963,4 +963,22 @@ body {
         bottom: 1%;
     }
 }
+/* Final continuous striped background */
 
+html {
+    color-scheme: dark;
+    min-height: 100%;
+
+    background-color: #490F1B;
+
+    background-image: repeating-linear-gradient(
+        90deg,
+        #490F1B 0px 32px,
+        #3F0D17 32px 64px
+    );
+}
+
+body {
+    background: transparent;
+    min-height: 100dvh;
+}
