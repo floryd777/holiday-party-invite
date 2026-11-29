@@ -950,3 +950,16 @@ body {
         font-size: 9px;
     }
 }
+/* Corrected record placement */
+
+.vinyl-button {
+    right: 5%;
+    bottom: 0%;
+}
+
+@media (max-width: 600px) {
+    .vinyl-button {
+        right: 2%;
+        bottom: 1%;
+    }
+}
