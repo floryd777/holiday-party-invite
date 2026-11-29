@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Mea+Culpa&family=Cormorant+Garamond:wght@500&family=IM+Fell+English:ital@0;1&family=GFS+Didot&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="rsvp.css">
 </head>
 
 <body>
@@ -133,7 +134,218 @@
 
     </main>
 
-    <script src="script.js"></script>
+<!-- RSVP POP-UP -->
 
+<div class="rsvp-overlay" id="rsvp-overlay" hidden>
+
+    <div class="rsvp-panel"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Holiday party RSVP">
+
+        <button class="rsvp-close"
+                id="rsvp-close"
+                type="button"
+                aria-label="Close RSVP">
+            &times;
+        </button>
+
+
+        <!-- PASSWORD SCREEN -->
+
+        <section id="password-screen">
+
+            <h2 class="rsvp-title">
+                Our little secret
+            </h2>
+
+            <p class="rsvp-subtitle">
+                406's Holiday Party
+            </p>
+
+            <form id="password-form">
+
+                <label for="party-password">
+                    Party password
+                </label>
+
+                <input type="password"
+                       id="party-password"
+                       placeholder="Enter password"
+                       required>
+
+                <button class="rsvp-submit" type="submit">
+                    Continue
+                </button>
+
+                <p class="rsvp-message"
+                   id="password-message"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- RSVP FORM -->
+
+        <section id="rsvp-form-screen" hidden>
+
+            <h2 class="rsvp-title" id="rsvp-heading">
+                Kindly RSVP
+            </h2>
+
+            <p class="rsvp-subtitle">
+                We hope you can join us
+            </p>
+
+            <form id="guest-form">
+
+                <label for="guest-name">
+                    Your name
+                </label>
+
+                <input type="text"
+                       id="guest-name"
+                       placeholder="First & last name"
+                       maxlength="80"
+                       required>
+
+                <label>Will you be joining us?</label>
+
+                <label class="rsvp-option">
+                    <input type="radio"
+                           name="attendance"
+                           value="yes"
+                           required>
+                    Wouldn't miss it!
+                </label>
+
+                <label class="rsvp-option">
+                    <input type="radio"
+                           name="attendance"
+                           value="no">
+                    Sadly, I can't make it.
+                </label>
+
+
+                <!-- OPTIONAL CONTRIBUTIONS -->
+
+                <section id="contribution-section" hidden>
+
+                    <hr>
+
+                    <h3 class="rsvp-section-title">
+                        A little something to share
+                    </h3>
+
+                    <label class="rsvp-option">
+                        <input type="radio"
+                               name="contribution"
+                               value="main">
+                        Main dishes
+                    </label>
+
+                    <label class="rsvp-option">
+                        <input type="radio"
+                               name="contribution"
+                               value="side">
+                        Sides & appetizers
+                    </label>
+
+                    <label class="rsvp-option"
+                           id="dessert-option">
+                        <input type="radio"
+                               name="contribution"
+                               value="desserts">
+                        Desserts
+                    </label>
+
+                    <label class="rsvp-option"
+                           id="drinks-option">
+                        <input type="radio"
+                               name="contribution"
+                               value="drinks">
+                        Drinks
+                    </label>
+
+                    <div id="dish-section" hidden>
+
+                        <label for="guest-dish">
+                            What are you bringing?
+                        </label>
+
+                        <input type="text"
+                               id="guest-dish"
+                               maxlength="150"
+                               placeholder="e.g. Homemade pasta">
+
+                        <button type="button"
+                                class="rsvp-text-button"
+                                id="clear-contribution">
+                            Clear selection
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <button class="rsvp-submit"
+                        id="submit-rsvp"
+                        type="submit">
+                    Send my RSVP
+                </button>
+
+                <p class="rsvp-message"
+                   id="form-message"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- CONFIRMATION & GUESTBOOK -->
+
+        <section id="confirmation-screen" hidden>
+
+            <h2 class="rsvp-title"
+                id="confirmation-title">
+                See you at 406!
+            </h2>
+
+            <p class="rsvp-subtitle">
+                A little holiday magic
+            </p>
+
+            <div id="my-rsvp-summary"></div>
+
+            <button class="rsvp-text-button"
+                    id="edit-rsvp"
+                    type="button">
+                Edit my RSVP
+            </button>
+
+            <div class="guestbook">
+
+                <h3 class="guestbook-title">
+                    The Guestbook
+                </h3>
+
+                <p class="guest-count"
+                   id="guest-count"></p>
+
+                <div id="guest-list"></div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+    
 </body>
 </html>
