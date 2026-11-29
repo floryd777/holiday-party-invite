@@ -161,10 +161,10 @@ function createChristmasPlayer() {
 
              event.target.setVolume(35);
 
-if (musicStarted) {
+    if (musicStarted) {
     event.target.playVideo();
-}
-
+    }
+},
 
             onStateChange: function(event) {
 
