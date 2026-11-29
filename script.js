@@ -104,3 +104,40 @@ async function openInvitation() {
 
 envelope.addEventListener("click", openInvitation);
 untie.addEventListener("click", openInvitation);
+
+// =============================
+// GIRL DINNER & CHRISTMAS MUSIC
+// =============================
+
+let musicStarted = false;
+
+function revealHolidayExtras() {
+
+    if (musicStarted) return;
+
+    musicStarted = true;
+
+    const section = document.getElementById("girl-dinner");
+    const player = document.getElementById("christmas-music");
+
+    // Start Christmas music
+
+    player.src =
+        "https://www.youtube.com/embed/J_uxQOBHsMc" +
+        "?autoplay=1&loop=1&playlist=J_uxQOBHsMc";
+
+    // Reveal girl dinner after the envelope animation
+
+    setTimeout(() => {
+
+        section.hidden = false;
+
+    }, 4450);
+
+}
+
+document.getElementById("envelope")
+    .addEventListener("click", revealHolidayExtras);
+
+document.getElementById("untie")
+    .addEventListener("click", revealHolidayExtras);
