@@ -1,0 +1,328 @@
+
+/* =========================
+   HOLIDAY RSVP STYLING
+   ========================= */
+
+.rsvp-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(35, 7, 14, 0.85);
+    backdrop-filter: blur(4px);
+
+    padding: 20px;
+}
+
+.rsvp-overlay[hidden] {
+    display: none;
+}
+
+.rsvp-panel {
+    position: relative;
+
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background: #A7AF82;
+    color: #65151E;
+
+    border: 5px double #65151E;
+    padding: 35px;
+
+    font-family: 'GFS Didot', serif;
+
+    animation: rsvp-appear 0.5s ease;
+}
+
+@keyframes rsvp-appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Close button */
+
+.rsvp-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+
+    background: none;
+    border: none;
+
+    font-size: 28px;
+    color: #65151E;
+
+    cursor: pointer;
+}
+
+/* Headings */
+
+.rsvp-title {
+    font-family: 'Mea Culpa', cursive;
+    font-size: 60px;
+    font-weight: normal;
+
+    text-align: center;
+    line-height: 1.1;
+
+    margin: 10px 0 15px;
+}
+
+.rsvp-subtitle {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    text-align: center;
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+}
+
+.rsvp-section-title {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 29px;
+    font-weight: normal;
+
+    margin: 25px 0 10px;
+}
+
+.rsvp-description {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Form fields */
+
+.rsvp-panel label {
+    display: block;
+    margin: 15px 0 8px;
+    font-size: 15px;
+}
+
+.rsvp-panel input[type="text"],
+.rsvp-panel input[type="password"] {
+    width: 100%;
+    padding: 12px;
+
+    background: rgba(255, 255, 255, 0.18);
+
+    border: 1px solid #65151E;
+    border-radius: 0;
+
+    color: #65151E;
+
+    font-family: 'GFS Didot', serif;
+    font-size: 16px;
+}
+
+.rsvp-panel input::placeholder {
+    color: #65151E;
+    opacity: 0.5;
+}
+
+.rsvp-panel input:focus-visible,
+.rsvp-panel button:focus-visible {
+    outline: 2px solid #65151E;
+    outline-offset: 3px;
+}
+
+/* Attendance and contribution options */
+
+.rsvp-option {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.rsvp-option input {
+    accent-color: #65151E;
+}
+
+/* Quietly cross out unavailable categories */
+
+.rsvp-option.unavailable {
+    opacity: 0.45;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+/* Submit button */
+
+.rsvp-submit {
+    display: block;
+
+    width: 100%;
+    padding: 14px;
+
+    margin: 25px 0 10px;
+
+    background: #65151E;
+    color: #F8C5D5;
+
+    border: 1px solid #65151E;
+    border-radius: 0;
+
+    font-family: 'GFS Didot', serif;
+    font-size: 13px;
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+
+    cursor: pointer;
+
+    transition: opacity 0.3s ease;
+}
+
+.rsvp-submit:hover {
+    opacity: 0.8;
+}
+
+.rsvp-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Edit RSVP and clear selection */
+
+.rsvp-text-button {
+    background: none;
+    border: none;
+
+    color: #65151E;
+
+    font-family: 'GFS Didot', serif;
+    font-size: 13px;
+
+    text-decoration: underline;
+
+    padding: 8px 0;
+    cursor: pointer;
+}
+
+/* Guestbook */
+
+.guestbook {
+    margin-top: 25px;
+    border-top: 1px solid #65151E;
+    padding-top: 20px;
+}
+
+.guestbook-title {
+    font-family: 'Mea Culpa', cursive;
+    font-size: 48px;
+    font-weight: normal;
+
+    text-align: center;
+    margin: 10px 0;
+}
+
+.guest-count {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.guest-entry {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(101, 21, 30, 0.25);
+}
+
+.guest-name {
+    font-size: 16px;
+}
+
+.guest-dish {
+    font-size: 14px;
+    font-style: italic;
+    text-align: right;
+}
+
+/* Messages */
+
+.rsvp-message {
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.rsvp-panel hr {
+    border: none;
+    border-top: 1px solid rgba(101, 21, 30, 0.4);
+    margin: 25px 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .rsvp-panel {
+        padding: 25px;
+    }
+
+    .rsvp-title {
+        font-size: 48px;
+    }
+
+    .rsvp-section-title {
+        font-size: 25px;
+    }
+
+    .guestbook-title {
+        font-size: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rsvp-panel {
+        animation: none;
+    }
+}
+/* Updated RSVP typography */
+
+.rsvp-title {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 42px;
+    font-weight: normal;
+}
+
+.guestbook-title {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 36px;
+    font-weight: normal;
+}
+
+@media (max-width: 600px) {
+    .rsvp-title {
+        font-size: 36px;
+    }
+
+    .guestbook-title {
+        font-size: 30px;
+    }
+}
