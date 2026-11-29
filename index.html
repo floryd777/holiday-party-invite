@@ -345,6 +345,7 @@
 
 </div>
 
+
 <!-- GIRL DINNER SECTION -->
 
 <section id="girl-dinner" class="girl-dinner" hidden>
@@ -357,24 +358,54 @@
         something to share.
     </p>
 
-    <div class="holiday-music">
+</section>
 
-        <p>♫ Christmas Time Is Here</p>
 
-        <iframe
-            id="christmas-music"
-            title="Christmas Time Is Here — Vince Guaraldi Trio"
-            width="320"
-            height="200"
-            src="https://www.youtube.com/embed/J_uxQOBHsMc"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowfullscreen>
-        </iframe>
+<!-- VINYL RECORD -->
+
+<button id="vinyl-button"
+        class="vinyl-button"
+        type="button"
+        aria-label="Play Christmas music"
+        hidden>
+
+    <div class="vinyl-disc">
+
+        <div class="vinyl-label">
+
+            <span class="vinyl-song">
+                Christmas<br>
+                Time Is Here
+            </span>
+
+            <span class="vinyl-hole"></span>
+
+            <span class="vinyl-artist">
+                Vince Guaraldi
+            </span>
+
+        </div>
 
     </div>
 
-</section>
+    <span id="vinyl-status">
+        &#9654; Play
+    </span>
 
+</button>
+
+
+<!-- CHRISTMAS MUSIC FOOTER -->
+
+<footer id="music-footer" class="music-footer" hidden>
+
+    <p>Christmas Time Is Here</p>
+
+    <div id="christmas-music"></div>
+
+</footer>
+    
+<script src="https://www.youtube.com/iframe_api"></script>
     <script src="script.js"></script>
     <script type="module" src="rsvp.js"></script>
     
