@@ -963,3 +963,12 @@ body {
         bottom: 1%;
     }
 }
+/* Match iPhone safe areas to invitation */
+
+html {
+    background-color: #490F1B;
+}
+
+body {
+    background-color: #490F1B;
+}
