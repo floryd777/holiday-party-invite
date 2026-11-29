@@ -963,20 +963,3 @@ body {
         bottom: 1%;
     }
 }
-/* Extend striped background */
-
-html {
-    background: repeating-linear-gradient(
-        90deg,
-        #490F1B 0px 32px,
-        #3F0D17 32px 64px
-    );
-    background-attachment: fixed;
-}
-
-body {
-    background: transparent;
-    min-height: 100dvh;
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
-}
