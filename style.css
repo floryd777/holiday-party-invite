@@ -909,3 +909,18 @@ body {
         margin-top: -10px;
     }
 }
+/* Final vinyl corner placement */
+
+.vinyl-button {
+    right: 3%;
+    bottom: 3%;
+}
+
+/* Mobile corner placement */
+
+@media (max-width: 600px) {
+    .vinyl-button {
+        right: 0;
+        bottom: 3%;
+    }
+}
